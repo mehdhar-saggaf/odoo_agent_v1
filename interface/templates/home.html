@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء مهمة جديدة</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="max-width: 700px; margin: 3rem auto;">
+            <h1 class="page-title">إنشاء مهمة جديدة</h1>
+            
+            <form method="POST" action="/chatbot">
+                <div class="form-group">
+                    <label for="task_type" class="form-label">نوع المهمة</label>
+                    <select id="task_type" name="task_type" class="form-control" required>
+                        <option value="">اختر نوع المهمة...</option>
+                        <option value="🎨 التصاميم">🎨 التصاميم</option>
+                        <option value="📢 الحملات الرقمية">📢 الحملات الرقمية</option>
+                        <option value="✍️ كتابة المحتوى والأفكار الإبداعية">✍️ كتابة المحتوى والأفكار الإبداعية</option>
+                        <option value="🧭 إعداد الاستراتيجيات">🧭 إعداد الاستراتيجيات</option>
+                        <option value="📈 إعداد الخطط التسويقية">📈 إعداد الخطط التسويقية</option>
+                        <option value="👩‍💻 حملات المؤثرين">👩‍💻 حملات المؤثرين</option>
+                        <option value="🎪 الفعاليات">🎪 الفعاليات</option>
+                        <option value="🚚 الخدمات اللوجستية">🚚 الخدمات اللوجستية</option>
+                        <option value="📝 التدقيق اللغوي">📝 التدقيق اللغوي</option>
+                        <option value="🌍 الترجمة">🌍 الترجمة</option>
+                        <option value="🎬 الإنتاج الفني">🎬 الإنتاج الفني</option>
+                        <option value="💻 إعداد صفحة الهبوط">💻 إعداد صفحة الهبوط</option>
+                        <option value="🧩 إنشاء المواقع الإلكترونية">🧩 إنشاء المواقع الإلكترونية</option>
+                        <option value="📱 إدارة حسابات التواصل الاجتماعي">📱 إدارة حسابات التواصل الاجتماعي</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task_title" class="form-label">عنوان المهمة</label>
+                    <input type="text" id="task_title" name="task_title" class="form-control" 
+                           placeholder="أدخل عنوان المهمة..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="assignees" class="form-label">المكلفون بالمهمة</label>
+                    <input type="text" id="assignees" name="assignees" class="form-control" 
+                           placeholder="أسماء الأشخاص المكلفين..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline" class="form-label">الموعد النهائي للتسليم</label>
+                    <input type="date" id="deadline" name="deadline" class="form-control" required>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                        ابدأ إنشاء المهمة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

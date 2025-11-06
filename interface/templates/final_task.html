@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهمة النهائية</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card" style="max-width: 900px; margin: 2rem auto;">
+            <div class="task-header">
+                <h1>المهمة النهائية</h1>
+                <p><strong>{{ task_info.get('task_title', 'عنوان المهمة') }}</strong></p>
+                <p>الموعد النهائي: {{ task_info.get('deadline', 'غير محدد') }}</p>
+            </div>
+            
+            <div style="margin: 2rem 0;">
+                <h2 style="color: var(--odoo-purple); margin-bottom: 1rem; font-size: 1.5rem;">
+                    تفاصيل المهمة
+                </h2>
+                
+                <div class="json-display">
+                    <pre>{{ task_json | tojson(ensure_ascii=False, indent=2) }}</pre>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <a href="/chatbot" class="btn btn-outline">
+                    تعديل الوصف
+                </a>
+                
+                <button class="btn btn-primary" onclick="confirmTask()">
+                    اعتماد المهمة
+                </button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="/" class="btn btn-secondary">إنشاء مهمة جديدة</a>
+        </div>
+    </div>
+    
+    <script>
+        function confirmTask() {
+            alert('تم اعتماد المهمة بنجاح ✅');
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

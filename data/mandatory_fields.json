@@ -1,0 +1,5 @@
+﻿{
+  "task_01_design": ["design_type", "dimensions", "platform", "key_texts", "required_files", "brand_guidelines"],
+  "task_02_digital_campaigns": ["objective", "target_audience", "platforms", "budget", "duration", "kpis", "creatives"],
+  "task_03_content_writing": ["content_type", "objective", "tone", "language", "main_message", "platform"]
+}
